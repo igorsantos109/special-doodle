@@ -401,5 +401,10 @@ Na GUI, selecionar `qwen4-balanced-strata` e anexar uma imagem. Para usar Qwen 3
 ### Reversão
 Restaurar `profiles/web/cordis.patch.yml` a partir do backup local `backups/dsh-full-pre-vision-20261217-200459/dsh` e executar `systemctl --user restart deepseek-harness.service`.
 
+### Publicação GitHub
+- Branch `qwen-vision-dsh` publicada em `special-doodle` com commit inicial `d11959d`.
+- `ialocalagent` e `pc-sala-agent` recusaram escrita por estarem arquivados (HTTP 403); nenhum foi desarquivado ou alterado.
+- Os 26 commits antigos da branch local `fase-0` não foram enviados porque contêm valores de credenciais no histórico.
+
 ### Última atualização
-**2026-12-17 21:35 (America/Sao_Paulo)** — configuração e testes concluídos; preparação da publicação GitHub em branch isolada e sanitizada.
+**2026-12-17 22:48 (America/Sao_Paulo)** — configuração e testes concluídos; branch isolada e sanitizada publicada no GitHub em `special-doodle/qwen-vision-dsh`.
