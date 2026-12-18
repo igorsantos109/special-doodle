@@ -1,0 +1,5 @@
+Restart requested: 2026-12-17T21:19:20-03:00
+Service state: active
+GUI HTTP status: 401
+RESULT: OK — DSH web restarted and is listening
+Verified: 2026-12-17T21:19:25-03:00

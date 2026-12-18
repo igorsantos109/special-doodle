@@ -1,0 +1,44 @@
+{
+  "elapsed_seconds": 6.09,
+  "response": {
+    "id": "chatcmpl-b6d9f450ae79465db0f0f7ae",
+    "object": "chat.completion",
+    "created": 1797551285,
+    "model": "coder-qwen3.8-flash-next-custom-coder-flash-next",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "There are 3 colored rectangles, and their colors from left to right are red, green, and blue.",
+          "reasoning_content": "The user wants a single-line response in Portuguese. I need to count the colored rectangles and list their colors from left to right. Looking at the image: there are three rectangles. The first is red, the second is green, the third is blue. The response must be one line, in Portuguese.\n"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 138,
+      "completion_tokens": 87,
+      "total_tokens": 225,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 63
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 138,
+      "prompt_ms": 1459.5,
+      "prompt_per_token_ms": 10.576,
+      "prompt_per_second": 94.6,
+      "predicted_n": 87,
+      "predicted_ms": 4326.7,
+      "predicted_per_token_ms": 49.732,
+      "predicted_per_second": 20.1,
+      "draft_n": 6,
+      "draft_n_accepted": 2
+    }
+  }
+}

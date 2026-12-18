@@ -1,0 +1,6 @@
+Processing request of type ListToolsRequest
+Sequential Thinking MCP Server running on stdio
+dsh: reasoning:
+Read the image.
+dsh: reasoning:
+The image shows three rectangles: red, green, and blue.

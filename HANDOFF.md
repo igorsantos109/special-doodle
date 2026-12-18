@@ -362,3 +362,44 @@ Arquivos gerados: `tests/test_maple_pro_deep.py`, `tests/test_maple_pro_round2.p
 
 ### Última atualização
 2026-11-09, agente DSH (sessão pc-sala-agent).
+
+---
+
+## Suporte a visão Qwen 3.8 e Qwen 4 no DSH (2026-12-17)
+
+### Objetivo e critérios de conclusão
+Habilitar `image` nos providers DSH `coder-strata` (Qwen 3.8, :8096) e `qwen4-balanced-strata` (Qwen 4, :8099), preservando texto e validando a composição e a leitura real de uma imagem.
+
+### Restrições e configurações protegidas
+- Backup integral criado antes da edição, fora do Git; não registrar segredos.
+- Não ativar visão no provider batch `qwen4-strata-1m` (:8097) enquanto seu servidor usar `--vision off`.
+- Não ampliar contexto nem alterar quantização, MTP ou políticas de raciocínio.
+- GPU exclusiva: Qwen 4 foi restaurado após o teste do Qwen 3.8.
+
+### Plano e progresso
+- **P01 — CONCLUÍDO:** backup integral de `~/.dsh` em `backups/dsh-full-pre-vision-20261217-200459/dsh`; 85.653 arquivos e checksums essenciais conferidos.
+- **P02 — CONCLUÍDO:** Qwen 4 anunciou `modalities.vision=true` e descreveu corretamente três retângulos vermelho/verde/azul em 4,26 s. Qwen 3.8 também anunciou `vision=true` e identificou as três cores em 6,09 s.
+- **P03 — CONCLUÍDO:** alteradas somente as entradas de `~/.dsh/profiles/web/cordis.patch.yml` para `input: [ text, image ]` nos dois providers. `dsh --profile web --dump-config` validou as modalidades; :8097 permanece `[text]`.
+- **P04 — CONCLUÍDO:** execução headless do próprio DSH chamou `read_image` com Qwen 4 e respondeu corretamente “3 retângulos — vermelho, verde e azul”.
+- **P05 — CONCLUÍDO:** `deepseek-harness.service` reiniciado isoladamente e verificado `active`, com GUI ouvindo em :3080. O Superagent não foi reiniciado.
+
+### Arquivos alterados e evidências
+- Configuração ativa fora do repositório: `~/.dsh/profiles/web/cordis.patch.yml`.
+- `evidence/vision/`: imagem de teste, respostas JSON dos backends, props, resumo sanitizado das modalidades e saída headless.
+- `.gitignore`: backups integrais e dump completo do DSH excluídos da publicação.
+
+### Operações em andamento
+- Nenhuma. Qwen 4 :8099 está ativo e saudável; Qwen 3.8 :8096 está parado pela alternância exclusiva de GPU.
+
+### Bloqueios e decisões
+- O histórico local antigo da branch `fase-0` contém valores de credenciais e não foi publicado. Esta alteração foi isolada na branch limpa `qwen-vision-dsh`.
+- O perfil batch :8097 não foi anunciado como visual porque sua unit contém `--vision off`.
+
+### Próxima ação concreta
+Na GUI, selecionar `qwen4-balanced-strata` e anexar uma imagem. Para usar Qwen 3.8, ativar `coder-strata` na alternância normal de GPU.
+
+### Reversão
+Restaurar `profiles/web/cordis.patch.yml` a partir do backup local `backups/dsh-full-pre-vision-20261217-200459/dsh` e executar `systemctl --user restart deepseek-harness.service`.
+
+### Última atualização
+**2026-12-17 21:35 (America/Sao_Paulo)** — configuração e testes concluídos; preparação da publicação GitHub em branch isolada e sanitizada.

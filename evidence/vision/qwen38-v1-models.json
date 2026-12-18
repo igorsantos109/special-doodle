@@ -1,0 +1,36 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "coder-qwen3.8-flash-next-custom-coder-flash-next",
+      "object": "model",
+      "created": 1797551284,
+      "owned_by": "strata",
+      "status": {
+        "value": "loaded"
+      },
+      "max_model_len": 524288,
+      "context_length": 524288,
+      "max_context_length": 524288,
+      "limit": {
+        "context": 524288,
+        "output": 524280
+      },
+      "meta": {
+        "n_ctx": 524288,
+        "llamaswap": {
+          "max_output_tokens": 524280
+        }
+      },
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ]
+      }
+    }
+  ]
+}

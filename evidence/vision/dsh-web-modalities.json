@@ -1,0 +1,21 @@
+{
+  "validatedBy": "dsh --profile web --dump-config",
+  "providers": {
+    "qwen4-balanced-strata": {
+      "baseURL": "http://192.168.1.184:8099/v1",
+      "model": "qwen4-35b-a3b-balanced",
+      "input": ["text", "image"]
+    },
+    "coder-strata": {
+      "baseURL": "http://192.168.1.184:8096/v1",
+      "model": "coder-qwen3.8-flash-next-custom-coder-flash-next",
+      "input": ["text", "image"]
+    },
+    "qwen4-strata-1m": {
+      "baseURL": "http://192.168.1.184:8097/v1",
+      "model": "qwen4-35b-a3b-balanced",
+      "input": ["text"],
+      "note": "Mantido sem visao porque a unit do servidor usa --vision off."
+    }
+  }
+}

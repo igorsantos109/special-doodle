@@ -1,0 +1,6 @@
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: qwen4-balanced-strata
+    model: qwen4-35b-a3b-balanced
+    reasoningEffort: low
